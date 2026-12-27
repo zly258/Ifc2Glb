@@ -26,26 +26,19 @@ Ifc2Glb 专注解决单一工程场景：批量选择 `.ifc` / `.ifczip` 文件�
 
 项目将界面交互、IFC 几何与材质适配以及流式 GLB 写入解耦为独立模块：
 
-```text
-┌───────────────────┐     ┌────────────────────────────────────────┐
-│   WPF Desktop UI  │     │         Conversion Pipeline            │
-│    (Src/App)      │────▶│    IfcToGlbConverter (Src/Conversion)  │
-│  MainWindow &     │     └───────────────────┬────────────────────┘
-│  ConversionJob    │                         │
-└───────────────────┘                         │
-                       ┌──────────────────────┴──────────────────────┐
-                       ▼                                             ▼
-┌────────────────────────────────────────┐   ┌────────────────────────────────────────┐
-│          xBIM Adapters (Src/Ifc)       │   │        GLB 2.0 Writer (Src/Glb)        │
-│  ┌──────────────────────────────────┐  │   │  ┌──────────────────────────────────┐  │
-│  │ IfcExportFilter / TypeResolver   │  │   │  │ GlbStreamingSceneBuilder         │  │
-│  │ IfcMaterialResolver              │  │   │  │ BinaryFileBuffer (temp .tmp)     │  │
-│  │ IfcProductMetadataFactory        │  │   │  │ GltfModels / GltfGeometryResource│  │
-│  │ IfcMeshPrimitiveReader           │  │   │  └────────────────┬─────────────────┘  │
-│  └──────────────────────────────────┘  │   └───────────────────┼────────────────────┘
-└────────────────────────────────────────┘                       │
-                       ▲                                         ▼
-              .ifc / .ifczip                         Temp BIN + JSON ──▶ .glb
+```mermaid
+flowchart TB
+    Input["IFC / IFCZIP"]
+    UI["WPF 批量工作台"]
+    Convert["IfcToGlbConverter"]
+    Adapt["xBIM 网格、材质与属性"]
+    Write["GLB 流式写入器"]
+    Output["GLB 2.0"]
+    UI --> Convert
+    Input --> Adapt
+    Convert --> Adapt
+    Adapt --> Write
+    Write --> Output
 ```
 
 ### 目录结构

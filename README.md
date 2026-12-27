@@ -26,26 +26,19 @@ Ifc2Glb focuses on a single workflow: selecting multiple `.ifc` or `.ifczip` fil
 
 Ifc2Glb separates UI orchestration, IFC geometry/material adaptation, and streaming GLB serialization into independent modules:
 
-```text
-┌───────────────────┐     ┌────────────────────────────────────────┐
-│   WPF Desktop UI  │     │         Conversion Pipeline            │
-│    (Src/App)      │────▶│    IfcToGlbConverter (Src/Conversion)  │
-│  MainWindow &     │     └───────────────────┬────────────────────┘
-│  ConversionJob    │                         │
-└───────────────────┘                         │
-                       ┌──────────────────────┴──────────────────────┐
-                       ▼                                             ▼
-┌────────────────────────────────────────┐   ┌────────────────────────────────────────┐
-│          xBIM Adapters (Src/Ifc)       │   │        GLB 2.0 Writer (Src/Glb)        │
-│  ┌──────────────────────────────────┐  │   │  ┌──────────────────────────────────┐  │
-│  │ IfcExportFilter / TypeResolver   │  │   │  │ GlbStreamingSceneBuilder         │  │
-│  │ IfcMaterialResolver              │  │   │  │ BinaryFileBuffer (temp .tmp)     │  │
-│  │ IfcProductMetadataFactory        │  │   │  │ GltfModels / GltfGeometryResource│  │
-│  │ IfcMeshPrimitiveReader           │  │   │  └────────────────┬─────────────────┘  │
-│  └──────────────────────────────────┘  │   └───────────────────┼────────────────────┘
-└────────────────────────────────────────┘                       │
-                       ▲                                         ▼
-              .ifc / .ifczip                         Temp BIN + JSON ──▶ .glb
+```mermaid
+flowchart TB
+    Input["IFC / IFCZIP"]
+    UI["WPF batch workbench"]
+    Convert["IfcToGlbConverter"]
+    Adapt["xBIM mesh, materials, metadata"]
+    Write["GLB streaming writer"]
+    Output["GLB 2.0"]
+    UI --> Convert
+    Input --> Adapt
+    Convert --> Adapt
+    Adapt --> Write
+    Write --> Output
 ```
 
 ### Project Layout
