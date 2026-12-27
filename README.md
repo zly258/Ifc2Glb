@@ -1,6 +1,6 @@
 ﻿<h1 align="center">Ifc2Glb</h1>
 
-<p align="center">A Windows WPF desktop tool for batch converting IFC and IFCZIP models into glTF 2.0 GLB files with geometry reuse and BIM metadata.</p>
+<p align="center"><b>Turn IFC/IFCZIP files into web-ready GLB models in batches, with geometry reuse and BIM metadata for digital twins and 3D delivery.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

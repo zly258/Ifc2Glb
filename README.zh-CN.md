@@ -1,6 +1,6 @@
 <h1 align="center">Ifc2Glb</h1>
 
-<p align="center">基于 .NET 9 与 WPF 的 Windows 桌面工具，用于将 IFC / IFCZIP 模型批量转换为带几何复用和 BIM 元数据的 glTF 2.0 GLB 文件。</p>
+<p align="center"><b>将 IFC/IFCZIP 批量转换为轻量 GLB，用于 Web BIM、数字孪生和三维交付；复用几何并保留 BIM 元数据。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
